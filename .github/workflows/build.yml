@@ -8,8 +8,10 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "25"
-      - run: bash ./gradlew :paper:shadowJar --no-daemon
+          java-version: |
+            25
+            21
+      - run: bash ./gradlew :paper:shadowJar --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64
       - uses: actions/upload-artifact@v4
         with:
           name: plugin
